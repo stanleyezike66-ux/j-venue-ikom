@@ -1,977 +1,1233 @@
-
-/* =====================================================
-   1. COLOURS, FONTS AND SIZES (change your look here!)
-   Each line is a named value you can reuse with var(--name).
-   Change a colour here and it changes everywhere on the site.
-   ===================================================== */
 :root {
-    /* Dark colours */
-    --deep:   #0b2a2f;   /* dark teal (main dark background) */
-    --deep2:  #12393f;   /* slightly lighter teal (booking form box) */
-
-    /* Light colours */
-    --ivory:  #faf6ee;   /* warm cream (page background) */
-    --sand:   #f1e8d8;   /* darker cream (alternate sections) */
-
-    /* Accent colours */
-    --gold:   #d4a24c;   /* buttons and lines */
-    --gold2:  #ecd29a;   /* light gold (headings on dark) */
-    --copper: #b8672f;   /* prices, icons, small details */
-
-    /* Text colours */
-    --text:   #1f2a2b;   
-    --muted:  #5d6b6c;   
-
-    /* Other settings */
-    --nav: 78px;                                /* height of the top menu bar */
-    --e: cubic-bezier(.22, 1, .36, 1);          /* smooth animation curve */
-
-    /* Fonts (the words after the first are backups if it fails to load) */
-    --fd: "Cormorant Garamond", Georgia, serif;         /* headings */
-    --fb: Jost, system-ui, sans-serif;                  /* body text */
+  --deep: #102d2b;
+  --deep2: #193a36;
+  --ivory: #fbf8f1;
+  --sand: #f1ede3;
+  --gold: #d2a85d;
+  --gold2: #f0d9a6;
+  --copper: #a96d3e;
+  --text: #202b29;
+  --muted: #68736e;
+  --white: #fff;
+  --nav: 82px;
+  --fd: "Sora", sans-serif;
+  --fb: "Inter", sans-serif;
+  --ease: cubic-bezier(.22, 1, .36, 1);
 }
 
-
-/* =====================================================
-   2. RESET: remove the browser's built-in spacing and styles
-   so every browser starts from the same blank page.
-   ===================================================== */
 * {
-    box-sizing: border-box;   /* padding stays INSIDE a box's width */
-    margin: 0;
-    padding: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html {
-    scroll-behavior: smooth;      /* menu links glide instead of jumping */
-    scroll-padding-top: 70px;     /* stops the fixed menu hiding section titles */
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
 }
 
 body {
-    /* "font" shorthand = weight  size/line-height  family */
-    font: 300 1rem/1.65 var(--fb);
-    color: var(--text);
-    background: var(--ivory);
-    overflow-x: hidden;           /* no sideways scrolling */
+  overflow-x: hidden;
+  background: var(--ivory);
+  color: var(--text);
+  font: 400 15px/1.75 var(--fb);
+  letter-spacing: -.01em;
 }
 
 img {
-    max-width: 100%;              /* pictures never get wider than their box */
-    display: block;
+  display: block;
+  max-width: 100%;
 }
 
 a {
-    color: inherit;               /* links use the surrounding text colour */
-    text-decoration: none;        /* no underline */
+  color: inherit;
+  text-decoration: none;
 }
 
 ul {
-    list-style: none;             /* no bullet points */
+  list-style: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
 }
 
 button {
-    font: inherit;
-    cursor: pointer;              /* hand cursor on hover */
-    border: 0;
-    background: none;
+  cursor: pointer;
 }
 
-input, select, textarea {
-    font: inherit;                /* form fields use the page font */
-}
-
-h1, h2, h3, h4 {
-    font-family: var(--fd);
-    font-weight: 600;
-    line-height: 1.15;
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--fd);
+  font-weight: 600;
+  letter-spacing: -.045em;
+  line-height: 1.2;
 }
 
 h2 {
-    /* clamp(smallest, ideal, biggest): grows with the screen, within limits */
-    font-size: clamp(2rem, 4vw, 2.75rem);
+  font-size: clamp(2rem, 4vw, 3.2rem);
 }
 
-/* Gold outline when someone navigates with the keyboard (accessibility) */
 :focus-visible {
-    outline: 2px solid var(--gold);
-    outline-offset: 3px;
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
 }
 
-
-/* =====================================================
-   3. REUSABLE BUILDING BLOCKS
-   ===================================================== */
-
-/* Centres the content and stops it getting too wide */
 .wrap {
-    max-width: 1180px;
-    margin: 0 auto;               /* "auto" on left/right = centred */
-    padding: 0 24px;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 36px);
 }
 
-/* Every section gets space above and below */
 section {
-    padding: 100px 0;
+  padding: clamp(76px, 9vw, 120px) 0;
 }
 
-/* The centred title + subtitle at the top of each section */
-.head {
-    text-align: center;
-    max-width: 640px;
-    margin: 0 auto 52px;
-}
-.head p {
-    color: var(--muted);
-    margin-top: 10px;
-}
-
-/* Background styles for sections */
-.dark {
-    background: var(--deep);
-    color: var(--ivory);
-}
-.dark .head p {
-    color: rgba(250, 246, 238, .72);   /* rgba = colour with see-through amount */
-}
 .alt {
-    background: var(--sand);
+  background: var(--sand);
 }
 
-/* ---- Buttons ---- */
+.dark {
+  background: var(--deep);
+  color: var(--ivory);
+}
+
+.head {
+  max-width: 660px;
+  margin: 0 auto 54px;
+  text-align: center;
+}
+
+.head p {
+  max-width: 54ch;
+  margin: 14px auto 0;
+  color: var(--muted);
+}
+
+.dark .head p {
+  color: rgba(251, 248, 241, .7);
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: var(--copper);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  line-height: 1.5;
+}
+
+.dark .eyebrow {
+  color: var(--gold2);
+}
+
+/* Buttons */
 .btn {
-    display: inline-block;
-    padding: 14px 32px;
-    border-radius: 4px;           /* slightly rounded corners */
-    background: var(--gold);
-    color: var(--deep);
-    font-weight: 500;
-    transition: .3s var(--e);     /* smooth change when hovering */
-}
-.btn:hover {                       /* :hover = while the mouse is over it */
-    background: var(--gold2);
-    transform: translateY(-2px);   /* lifts up 2px */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: var(--gold);
+  color: var(--deep);
+  font-size: .86rem;
+  font-weight: 700;
+  transition: transform .3s var(--ease), background .3s ease, box-shadow .3s ease;
+  box-shadow: 0 8px 22px rgba(169, 109, 62, .12);
 }
 
-/* Outlined button (used in the hero) */
+.btn:hover {
+  transform: translateY(-3px);
+  background: var(--gold2);
+  box-shadow: 0 12px 26px rgba(169, 109, 62, .2);
+}
+
 .btn.out {
-    background: none;
-    border: 1px solid rgba(250, 246, 238, .6);
-    color: var(--ivory);
+  border-color: rgba(255, 255, 255, .55);
+  background: rgba(255, 255, 255, .08);
+  color: var(--ivory);
+  backdrop-filter: blur(8px);
 }
 
-/* Small copper button (used on room cards) */
+.btn.out:hover {
+  background: rgba(255, 255, 255, .16);
+}
+
 .btn.ghost {
-    background: none;
-    border: 1px solid var(--copper);
-    color: var(--copper);
-    padding: 10px 24px;
-    font-size: .88rem;
+  min-height: 42px;
+  padding: 9px 16px;
+  border-color: var(--copper);
+  background: transparent;
+  color: var(--copper);
+  box-shadow: none;
+  font-size: .8rem;
 }
+
 .btn.ghost:hover {
-    background: var(--copper);
-    color: #fff;
+  background: var(--copper);
+  color: var(--white);
 }
 
-/* Makes a button the full width of its box */
 .block {
-    width: 100%;
-    text-align: center;
+  width: 100%;
 }
 
-/* ---- Scroll animation ----
-   Items start invisible and slightly lower. When you scroll to them,
-   the JavaScript adds the class "in" and they fade up into place.
-   ".js" means this only happens if JavaScript is working. */
+/* Reveal animation */
 .js .reveal {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity .8s var(--e), transform .8s var(--e);
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .7s var(--ease), transform .7s var(--ease);
 }
+
 .js .reveal.in {
-    opacity: 1;
-    transform: none;
+  opacity: 1;
+  transform: none;
 }
 
-/* ---- Missing picture placeholder ----
-   If a photo can't load, the JavaScript adds class "ph" to its box
-   and the box shows a coloured gradient with the picture's name. */
-.ph {
-    background: linear-gradient(135deg, var(--deep2), var(--copper));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 200px;
-    color: var(--ivory);
-    text-align: center;
-    padding: 12px;
-}
-.ph::before {
-    content: attr(data-l);        /* shows the text from data-l="..." */
-}
-
-
-/* =====================================================
-   4. TOP MENU BAR (HEADER)
-   ===================================================== */
+/* Header and navigation */
 header {
-    position: fixed;              /* stays at the top while you scroll */
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 500;                 /* sits above everything else */
-    height: var(--nav);
-    display: flex;
-    align-items: center;
-    transition: height .4s;
+  position: fixed;
+  z-index: 500;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: var(--nav);
+  display: flex;
+  align-items: center;
+  transition: height .35s ease;
 }
 
-/* The dark bar BEHIND the menu. It is invisible at first and fades in
-   after scrolling (the JavaScript adds the class "sc"). */
 header::before {
-    content: "";
-    position: absolute;
-    inset: 0;                     /* stretch to fill the header */
-    z-index: -1;                  /* behind the menu text */
-    background: rgba(11, 42, 47, .94);
-    backdrop-filter: blur(8px);
-    box-shadow: 0 4px 24px rgba(0, 0, 0, .25);
-    opacity: 0;
-    transition: opacity .4s;
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: rgba(16, 45, 43, .95);
+  content: "";
+  opacity: 0;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, .12);
+  backdrop-filter: blur(10px);
+  transition: opacity .35s ease;
 }
+
 header.sc {
-    --nav: 66px;                  /* menu gets a little shorter when scrolled */
+  --nav: 68px;
 }
+
 header.sc::before {
-    opacity: 1;
+  opacity: 1;
 }
 
-/* Puts the logo on the left and the links on the right */
 nav {
-    width: 100%;
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 0 28px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 44px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
-.logo {
-    font: 700 1.7rem var(--fd);
-    color: var(--gold2);
-    letter-spacing: .04em;
+.logo,
+.fl {
+  color: var(--gold2);
+  font: 700 1.65rem/1 var(--fd);
+  letter-spacing: -.07em;
 }
 
-/* The row of menu links */
 #links {
-    display: flex;
-    align-items: center;
-    gap: clamp(16px, 2vw, 30px);
-}
-#links a {
-    position: relative;
-    color: var(--ivory);
-    font-size: .95rem;
-    padding: 6px 2px;
-    white-space: nowrap;          /* never split a link onto two lines */
+  display: flex;
+  align-items: center;
+  gap: clamp(13px, 1.6vw, 25px);
 }
 
-/* The gold underline that grows when you hover a link
-   (and stays under the link of the section you are viewing: class "on") */
-#links a::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 0;
-    height: 1px;
-    background: var(--gold);
-    transition: width .35s;
+#links a {
+  position: relative;
+  padding: 8px 1px;
+  color: var(--ivory);
+  font-size: .82rem;
+  font-weight: 500;
+  white-space: nowrap;
 }
+
+#links a:not(.cta)::after {
+  position: absolute;
+  right: 0;
+  bottom: 2px;
+  left: 0;
+  height: 1px;
+  background: var(--gold);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s ease;
+}
+
 #links a:hover::after,
 #links a.on::after {
-    width: 100%;
+  transform: scaleX(1);
 }
 
-/* The gold "Book a Room" button in the menu */
 #links a.cta {
-    background: var(--gold);
-    color: var(--deep);
-    padding: 9px 20px;
-    border-radius: 4px;
-    font-weight: 500;
-}
-#links a.cta::after {
-    display: none;                /* no underline on the button */
+  padding: 10px 17px;
+  border-radius: 4px;
+  background: var(--gold);
+  color: var(--deep);
+  font-weight: 700;
 }
 
-/* The three-line menu button (only shown on phones, see section 14) */
 #tog {
-    display: none;
-    flex-direction: column;
-    gap: 5px;
-    width: 30px;
-    padding: 4px 0;
+  display: none;
+  width: 32px;
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px 0;
+  background: transparent;
+  border: 0;
 }
-#tog i {                           /* each of the three lines */
-    display: block;
-    height: 2px;
-    background: var(--ivory);
-    border-radius: 2px;
-    transition: .3s;
+
+#tog i {
+  display: block;
+  width: 27px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ivory);
+  transition: transform .3s ease, opacity .3s ease;
 }
-/* When the menu is open, the three lines turn into an X */
-#tog.open i:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-#tog.open i:nth-child(2) { opacity: 0; }
-#tog.open i:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
+#tog.open i:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
 
-/* =====================================================
-   5. HERO (the big first screen)
-   ===================================================== */
+#tog.open i:nth-child(2) {
+  opacity: 0;
+}
+
+#tog.open i:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Hero */
 .hero {
-    position: relative;
-    height: 100vh;                /* full screen height */
-    height: 100svh;               /* better version for phones (used if supported) */
-    min-height: 560px;
-    padding: 0;
-    display: flex;
-    align-items: center;          /* centre up/down */
-    justify-content: center;      /* centre left/right */
-    overflow: hidden;
-    color: var(--ivory);
-    text-align: center;
-    background: var(--deep);
+  position: relative;
+  min-height: 620px;
+  height: 100vh;
+  height: 100svh;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--deep);
+  color: var(--ivory);
+  text-align: center;
 }
 
-/* The background photo fills the whole hero */
 .hero-media {
-    position: absolute;
-    inset: 0;
+  position: absolute;
+  inset: 0;
+  background: var(--deep);
 }
+
 .hero-media img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;            /* crop the photo to fill without stretching */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-/* Dark teal tint over the photo so the text is easy to read */
 .hero-media::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg,
-        rgba(11, 42, 47, .6),
-        rgba(11, 42, 47, .3) 45%,
-        rgba(11, 42, 47, .88));
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(9, 29, 27, .48), rgba(9, 29, 27, .08) 58%, rgba(9, 29, 27, .28)),
+    linear-gradient(180deg, rgba(9, 29, 27, .38), transparent 36%, rgba(9, 29, 27, .78));
+  content: "";
 }
 
-/* The text and buttons, placed above the photo */
 .hero-in {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    padding: 0 20px;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1220px;
+  padding: 50px 20px 20px;
 }
 
-/* ---- The scrolling "J-VENUE IKOM" banner ---- */
+.hero-kicker {
+  margin-bottom: 20px;
+  color: var(--gold2);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+}
+
 .mq {
-    overflow: hidden;             /* hide the part that is off-screen */
-    white-space: nowrap;
-    border-top: 1px solid rgba(212, 162, 76, .5);
-    border-bottom: 1px solid rgba(212, 162, 76, .5);
-    padding: 6px 0;
-    /* fade the left and right edges */
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  overflow: hidden;
+  padding: 8px 0;
+  border-top: 1px solid rgba(240, 217, 166, .48);
+  border-bottom: 1px solid rgba(240, 217, 166, .48);
+  white-space: nowrap;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
+
 .mq div {
-    display: inline-flex;
-    animation: mq 26s linear infinite;   /* run the "mq" animation forever */
+  display: inline-flex;
+  animation: marquee 28s linear infinite;
 }
+
 .mq span {
-    display: inline-block;
-    min-width: 100vw;             /* each copy is at least one screen wide = no gaps */
-    text-align: center;
-    padding-right: 4vw;
-    font: 700 clamp(2.8rem, 11vw, 8rem) var(--fd);
-    letter-spacing: .08em;
-    color: var(--gold2);
-    text-shadow: 0 0 40px rgba(212, 162, 76, .4);
-}
-/* The animation: slide left by half the width, then start again */
-@keyframes mq {
-    to { transform: translateX(-50%); }
+  display: inline-block;
+  min-width: 100vw;
+  padding-right: 4vw;
+  color: var(--gold2);
+  font: 600 clamp(3rem, 11vw, 8rem)/1.1 var(--fd);
+  letter-spacing: -.06em;
+  text-align: center;
 }
 
-.tag {                             /* "Where Luxury Meets Comfort" */
-    font: italic 400 clamp(1.1rem, 2vw, 1.5rem) var(--fd);
-    color: var(--gold2);
-    margin: 26px 0 34px;
+@keyframes marquee {
+  to { transform: translateX(-50%); }
 }
 
-/* The two hero buttons side by side */
+.tag {
+  margin: 24px 0 30px;
+  color: var(--ivory);
+  font: 400 clamp(1rem, 2vw, 1.3rem)/1.5 var(--fd);
+}
+
 .acts {
-    display: flex;
-    gap: 18px;
-    justify-content: center;
-    flex-wrap: wrap;              /* drop to a new line if there is no room */
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
 }
 
+.scroll-cue {
+  position: absolute;
+  z-index: 2;
+  bottom: 25px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(251, 248, 241, .78);
+  font-size: .7rem;
+  letter-spacing: .08em;
+  transform: translateX(-50%);
+}
 
-/* =====================================================
-   6. ABOUT SECTION
-   ===================================================== */
-/* Two columns: photo on the left, text on the right */
+.scroll-cue span {
+  width: 22px;
+  height: 32px;
+  border: 1px solid rgba(251, 248, 241, .55);
+  border-radius: 20px;
+}
+
+.scroll-cue span::after {
+  display: block;
+  width: 3px;
+  height: 6px;
+  margin: 6px auto;
+  border-radius: 2px;
+  background: var(--gold2);
+  content: "";
+}
+
+/* About */
 .ag {
-    display: grid;
-    grid-template-columns: .9fr 1.1fr;    /* "fr" = shares of the space */
-    gap: 64px;
-    align-items: center;
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  align-items: center;
+  gap: clamp(36px, 7vw, 88px);
 }
-.aimg {                            /* photo with a gold frame */
-    padding: 18px;
-    border: 1px solid var(--gold);
-    border-radius: 10px;
+
+.aimg {
+  overflow: hidden;
+  padding: 12px;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .4);
+  box-shadow: 0 22px 55px rgba(16, 45, 43, .1);
 }
+
 .aimg img {
-    border-radius: 4px;
-    width: 100%;
-}
-.ag h2 {
-    margin-bottom: 20px;
-}
-.ag p {
-    color: var(--muted);
-    margin-bottom: 16px;
-    max-width: 60ch;              /* "ch" = about one character wide */
+  width: 100%;
+  min-height: 350px;
+  border-radius: 4px;
+  object-fit: cover;
 }
 
-/* The three numbers: 36+, 24/7, 2 */
+.about-copy h2 {
+  max-width: 15ch;
+  margin-bottom: 20px;
+}
+
+.about-copy p {
+  max-width: 60ch;
+  margin-bottom: 14px;
+  color: var(--muted);
+}
+
 .stats {
-    display: flex;
-    gap: 40px;
-    margin-top: 34px;
-    flex-wrap: wrap;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 34px;
+  margin-top: 30px;
 }
+
 .stats b {
-    display: block;
-    font: 700 2.2rem var(--fd);
-    color: var(--copper);
+  display: block;
+  color: var(--copper);
+  font: 700 2rem/1.2 var(--fd);
 }
+
 .stats small {
-    font-size: .85rem;
-    color: var(--muted);
+  color: var(--muted);
+  font-size: .76rem;
 }
 
-
-/* =====================================================
-   7. ROOMS
-   ===================================================== */
-/* A grid that fits as many cards per row as possible,
-   each at least 260px wide. On a phone you get one column. */
+/* Rooms */
 .rg {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 30px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+  gap: 24px;
 }
-.room {                            /* one room card */
-    background: #fff;
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 10px 30px rgba(20, 16, 10, .07);   /* soft shadow */
+
+.room {
+  overflow: hidden;
+  border: 1px solid rgba(16, 45, 43, .06);
+  border-radius: 8px;
+  background: var(--white);
+  box-shadow: 0 12px 36px rgba(24, 34, 29, .07);
+  transition: transform .35s var(--ease), box-shadow .35s ease;
 }
-.room .im {                        /* the box holding the photo */
-    height: 200px;
-    overflow: hidden;
+
+.room:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 48px rgba(24, 34, 29, .12);
 }
-.room img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform .6s var(--e);
+
+.room .im {
+  height: 225px;
+  overflow: hidden;
+  background: var(--deep2);
 }
-.room:hover img {
-    transform: scale(1.06);       /* photo zooms slightly on hover */
+
+.room .im img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s var(--ease);
 }
-.rb {                              /* text area inside the card */
-    padding: 24px;
+
+.room:hover .im img {
+  transform: scale(1.05);
 }
-.rt {                              /* room name on the left, price on the right */
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 10px;
+
+.rb {
+  padding: 23px;
 }
+
+.rt {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
 .rt h3 {
-    font-size: 1.3rem;
+  font-size: 1.05rem;
 }
+
 .price {
-    font: 700 1.2rem var(--fd);
-    color: var(--copper);
-    white-space: nowrap;
+  color: var(--copper);
+  font: 700 1rem/1.4 var(--fd);
+  white-space: nowrap;
 }
-.price small {                     /* the "/night" part */
-    font: 400 .65rem var(--fb);
-    color: var(--muted);
+
+.price small {
+  display: block;
+  color: var(--muted);
+  font: 400 .65rem/1.4 var(--fb);
+  text-align: right;
 }
+
 .rb p {
-    color: var(--muted);
-    font-size: .92rem;
-    margin: 10px 0 14px;
+  min-height: 52px;
+  margin: 12px 0;
+  color: var(--muted);
+  font-size: .88rem;
 }
-.feat {                            /* the little pills: Queen bed, Free Wi-Fi... */
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 20px;
+
+.feat {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 18px;
 }
+
 .feat li {
-    font-size: .78rem;
-    background: var(--sand);
-    padding: 5px 12px;
-    border-radius: 20px;          /* big radius = pill shape */
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: var(--sand);
+  font-size: .7rem;
 }
 
-
-/* =====================================================
-   8. FACILITIES
-   ===================================================== */
+/* Facilities */
 .fg {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 18px;
 }
-.fc {                              /* one facility box */
-    padding: 32px 24px;
-    border: 1px solid rgba(250, 246, 238, .14);
-    border-radius: 10px;
-    background: rgba(255, 255, 255, .03);
-    transition: border-color .35s;
+
+.fc {
+  padding: 27px 22px;
+  border: 1px solid rgba(251, 248, 241, .13);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .035);
+  transition: transform .3s ease, border-color .3s ease, background .3s ease;
 }
+
 .fc:hover {
-    border-color: var(--gold);
+  transform: translateY(-4px);
+  border-color: var(--gold);
+  background: rgba(255, 255, 255, .065);
 }
-.fc span {                         /* the emoji icon */
-    font-size: 1.8rem;
-    display: block;
-    margin-bottom: 12px;
+
+.fc span {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--gold2);
+  font: 500 1.8rem/1 var(--fd);
 }
+
 .fc h3 {
-    font-size: 1.15rem;
-    margin-bottom: 8px;
-    color: var(--gold2);
+  margin-bottom: 8px;
+  color: var(--gold2);
+  font-size: 1rem;
+  letter-spacing: -.02em;
 }
+
 .fc p {
-    color: rgba(250, 246, 238, .68);
-    font-size: .9rem;
+  color: rgba(251, 248, 241, .68);
+  font-size: .84rem;
 }
 
-
-/* =====================================================
-   9. RESTAURANT
-   ===================================================== */
-.rs {                              /* text on the left, pictures on the right */
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 60px;
-    align-items: center;
+/* Restaurant */
+.rs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(36px, 7vw, 88px);
 }
+
+.rs h2 {
+  max-width: 13ch;
+}
+
 .rs p {
-    color: var(--muted);
-    margin: 20px 0 30px;
-    max-width: 52ch;
+  max-width: 52ch;
+  margin: 18px 0 26px;
+  color: var(--muted);
 }
+
 .rim {
-    position: relative;           /* lets the small photo sit on top of the big one */
-}
-.rim .m {                          /* main (big) photo */
-    border-radius: 10px;
-    width: 100%;
-}
-.rim .s {                          /* small photo overlapping the corner */
-    position: absolute;
-    width: 46%;
-    bottom: -30px;
-    left: -20px;
-    border-radius: 10px;
-    border: 4px solid var(--ivory);
-    box-shadow: 0 14px 30px rgba(20, 16, 10, .2);
+  position: relative;
 }
 
+.rim .m {
+  width: 100%;
+  min-height: 350px;
+  max-height: 520px;
+  border-radius: 8px;
+  object-fit: cover;
+  box-shadow: 0 22px 55px rgba(16, 45, 43, .13);
+}
 
-/* =====================================================
-   10. GALLERY AND PHOTO POPUP (LIGHTBOX)
-   ===================================================== */
-.gg {                              /* 4 equal columns */
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
+.rim .s {
+  position: absolute;
+  bottom: -25px;
+  left: -24px;
+  width: 40%;
+  max-height: 190px;
+  border: 5px solid var(--ivory);
+  border-radius: 8px;
+  object-fit: cover;
+  box-shadow: 0 14px 30px rgba(20, 16, 10, .2);
 }
-.gi {                              /* one square gallery photo (it's a button) */
-    position: relative;
-    display: block;
-    width: 100%;
-    padding: 0;
-    border-radius: 4px;
-    overflow: hidden;
-    aspect-ratio: 1;              /* 1 = a perfect square */
+
+/* Gallery and lightbox */
+.gg {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
 }
+
+.gi {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 6px;
+  background: var(--deep2);
+}
+
 .gi img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform .5s var(--e);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s var(--ease);
 }
-/* The caption that fades in on hover (text comes from data-c="...") */
+
 .gi::after {
-    content: attr(data-c);
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: flex-end;
-    padding: 14px;
-    color: #fff;
-    font-size: .85rem;
-    background: linear-gradient(transparent 50%, rgba(11, 42, 47, .8));
-    opacity: 0;
-    transition: opacity .35s;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 14px;
+  background: linear-gradient(transparent 45%, rgba(11, 33, 31, .82));
+  color: var(--white);
+  content: attr(data-c);
+  font-size: .8rem;
+  font-weight: 600;
+  opacity: 0;
+  text-align: left;
+  transition: opacity .3s ease;
 }
+
 .gi:hover img {
-    transform: scale(1.08);
+  transform: scale(1.07);
 }
+
 .gi:hover::after,
 .gi:focus-visible::after {
-    opacity: 1;
+  opacity: 1;
 }
 
-/* The full-screen popup. Hidden until the JavaScript adds the class "open". */
 #lb {
-    position: fixed;
-    inset: 0;
-    background: rgba(6, 20, 23, .95);
-    display: none;                /* hidden */
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    z-index: 1000;
-    padding: 30px;
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 28px;
+  background: rgba(5, 19, 18, .96);
 }
+
 #lb.open {
-    display: flex;                /* shown */
+  display: flex;
 }
+
 #lb img {
-    max-width: min(90vw, 900px);
-    max-height: 78vh;
-    border-radius: 10px;
-}
-#lbc {                             /* caption under the big photo */
-    color: var(--ivory);
-    margin-top: 16px;
-    font: 1.1rem var(--fd);
-}
-#lbx {                             /* the X close button */
-    position: absolute;
-    top: 24px;
-    right: 30px;
-    color: var(--ivory);
-    font-size: 2rem;
-    line-height: 1;
+  max-width: min(92vw, 1000px);
+  max-height: 78vh;
+  border-radius: 8px;
 }
 
+#lbc {
+  margin-top: 15px;
+  color: var(--ivory);
+  font-family: var(--fd);
+}
 
-/* =====================================================
-   11. FORMS (booking and contact)
-   ===================================================== */
+#lbx {
+  position: absolute;
+  top: 18px;
+  right: 26px;
+  border: 0;
+  background: transparent;
+  color: var(--ivory);
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+/* Forms */
 form {
-    max-width: 720px;
-    margin: 0 auto;
-}
-.fr {                              /* a row with two fields side by side */
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-}
-.fgp {                             /* one label + field */
-    margin-bottom: 20px;
-}
-label {
-    display: block;
-    font-size: .82rem;
-    margin-bottom: 8px;
-}
-input, select, textarea {
-    width: 100%;
-    padding: 13px 14px;
-    border-radius: 4px;
-    transition: .3s;
-}
-input:focus, select:focus, textarea:focus {
-    outline: 0;
-    border-color: var(--gold);    /* gold border while typing */
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
 }
 
-/* Booking form (dark box) */
+.fr {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.fgp {
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: .8rem;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 13px;
+  border: 1px solid rgba(32, 43, 41, .14);
+  border-radius: 5px;
+  background: var(--white);
+  color: var(--text);
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 0;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(210, 168, 93, .15);
+}
+
 .bk {
-    background: var(--deep2);
-    padding: 44px;
-    border-radius: 10px;
-    border: 1px solid rgba(250, 246, 238, .1);
+  max-width: 760px;
+  padding: clamp(24px, 5vw, 48px);
+  border: 1px solid rgba(240, 217, 166, .16);
+  border-radius: 10px;
+  background: var(--deep2);
+  box-shadow: 0 24px 65px rgba(0, 0, 0, .15);
 }
+
 .bk label {
-    color: rgba(250, 246, 238, .75);
+  color: rgba(251, 248, 241, .78);
 }
+
 .bk input,
 .bk select {
-    background: rgba(255, 255, 255, .06);
-    border: 1px solid rgba(250, 246, 238, .2);
-    color: var(--ivory);
-    color-scheme: dark;           /* makes the date picker icon visible */
+  border-color: rgba(251, 248, 241, .18);
+  background: rgba(255, 255, 255, .06);
+  color: var(--ivory);
+  color-scheme: dark;
 }
+
 .bk option {
-    background: var(--deep);
-    color: var(--ivory);
+  background: var(--deep);
+  color: var(--ivory);
 }
 
-/* The small message under a form button */
 .note {
-    margin-top: 16px;
-    text-align: center;
-    color: var(--gold2);
-    font-size: .9rem;
-    min-height: 1.2em;
+  min-height: 1.5em;
+  margin-top: 14px;
+  color: var(--gold2);
+  font-size: .84rem;
+  text-align: center;
 }
 
-
-/* =====================================================
-   12. TESTIMONIALS
-   ===================================================== */
+/* Testimonials */
 .tg {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 28px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 22px;
 }
-.tc {                              /* one review card with a gold top line */
-    background: #fff;
-    padding: 32px 28px;
-    border-radius: 10px;
-    box-shadow: 0 10px 30px rgba(20, 16, 10, .07);
-    border-top: 3px solid var(--gold);
+
+.tc {
+  padding: 28px;
+  border-top: 2px solid var(--gold);
+  border-radius: 8px;
+  background: var(--white);
+  box-shadow: 0 12px 36px rgba(24, 34, 29, .06);
 }
-.st {                              /* the stars */
-    color: var(--gold);
-    letter-spacing: 2px;
-    margin-bottom: 14px;
+
+.st {
+  margin-bottom: 12px;
+  color: var(--gold);
+  letter-spacing: 2px;
 }
+
 .tc p {
-    font-style: italic;
-    margin-bottom: 18px;
-}
-.tc b {                            /* guest name */
-    font: 600 1rem var(--fd);
-    color: var(--copper);
+  margin-bottom: 16px;
+  font-size: .9rem;
+  font-style: italic;
 }
 
+.tc b {
+  color: var(--copper);
+  font-family: var(--fd);
+  font-size: .9rem;
+}
 
-/* =====================================================
-   13. CONTACT AND FOOTER
-   ===================================================== */
-.cg {                              /* details on the left, form on the right */
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 60px;
-    align-items: start;
+/* Contact */
+.cg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: clamp(34px, 6vw, 72px);
 }
-.cl {                              /* one line: address, phone, email */
-    margin: 14px 0;
-    color: var(--muted);
-    overflow-wrap: anywhere;      /* long emails wrap instead of overflowing */
+
+.contact-info h2 {
+  margin-bottom: 20px;
 }
+
+.cl {
+  margin: 15px 0;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.cl strong {
+  color: var(--text);
+  font-size: .82rem;
+}
+
 .cl a:hover {
-    color: var(--copper);
+  color: var(--copper);
 }
 
-/* The round IG / FB / TIK icons */
 .soc {
-    display: flex;
-    gap: 12px;
-    margin: 24px 0;
+  display: flex;
+  gap: 10px;
+  margin: 22px 0;
 }
+
 .soc a {
-    width: 40px;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid var(--copper);
-    border-radius: 50%;           /* 50% = a circle */
-    font-size: .75rem;
-    color: var(--copper);
-    transition: .3s;
+  display: flex;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--copper);
+  border-radius: 50%;
+  color: var(--copper);
+  font-size: .7rem;
+  font-weight: 700;
+  transition: color .25s ease, background .25s ease;
 }
+
 .soc a:hover {
-    background: var(--copper);
-    color: #fff;
+  background: var(--copper);
+  color: var(--white);
 }
 
-iframe {                           /* the Google map */
-    width: 100%;
-    height: 240px;
-    border: 0;
-    display: block;
-    border-radius: 10px;
+iframe {
+  display: block;
+  width: 100%;
+  height: 240px;
+  border: 0;
+  border-radius: 8px;
+  filter: saturate(.8);
 }
 
-/* Contact form (white box, so it needs dark text) */
 .cf {
-    background: #fff;
-    padding: 36px;
-    border-radius: 10px;
-    box-shadow: 0 10px 30px rgba(20, 16, 10, .07);
+  padding: clamp(24px, 4vw, 36px);
+  border: 1px solid rgba(16, 45, 43, .06);
+  border-radius: 9px;
+  background: var(--white);
+  box-shadow: 0 18px 48px rgba(24, 34, 29, .08);
 }
+
+.cf h3 {
+  margin-bottom: 4px;
+  font-size: 1.25rem;
+}
+
+.form-intro {
+  margin-bottom: 22px;
+  color: var(--muted);
+  font-size: .86rem;
+}
+
 .cf label {
-    color: var(--muted);
+  color: var(--muted);
 }
+
 .cf input,
 .cf textarea {
-    background: var(--sand);
-    border: 1px solid rgba(20, 16, 10, .1);
-    color: var(--text);
-}
-.cf .note {
-    color: var(--copper);
+  background: var(--sand);
 }
 
-/* ---- Footer ---- */
+.cf .note {
+  color: var(--copper);
+}
+
+/* Footer */
 footer {
-    background: #071c20;
-    color: rgba(250, 246, 238, .72);
-    padding: 80px 0 0;
+  padding-top: 68px;
+  background: #0b211f;
+  color: rgba(251, 248, 241, .72);
 }
-.fgd {                             /* 4 footer columns */
-    display: grid;
-    grid-template-columns: 1.4fr 1fr 1fr 1fr;
-    gap: 40px;
-    padding-bottom: 50px;
-    border-bottom: 1px solid rgba(250, 246, 238, .12);
+
+.fgd {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1.25fr 1fr;
+  gap: 34px;
+  padding-bottom: 42px;
+  border-bottom: 1px solid rgba(251, 248, 241, .12);
 }
+
 footer h4 {
-    color: var(--gold2);
-    font: 500 1rem var(--fb);
-    margin-bottom: 16px;
+  margin-bottom: 14px;
+  color: var(--gold2);
+  font-family: var(--fd);
+  font-size: .9rem;
+  letter-spacing: -.02em;
 }
-.fl {                              /* footer logo text */
-    font: 700 1.6rem var(--fd);
-    color: var(--gold2);
-}
+
 footer p,
 footer a {
-    display: block;
-    margin-bottom: 10px;
-    font-size: .9rem;
-    overflow-wrap: anywhere;
+  display: block;
+  margin-bottom: 9px;
+  font-size: .8rem;
+  overflow-wrap: anywhere;
 }
+
 footer a:hover {
-    color: var(--gold);
+  color: var(--gold2);
 }
+
+.footer-about {
+  max-width: 32ch;
+  margin-top: 14px;
+}
+
 footer .soc {
-    margin: 0;
+  margin: 0;
 }
+
 footer .soc a {
-    display: flex;
-    color: var(--gold2);
-    border-color: var(--gold2);
+  display: flex;
+  color: var(--gold2);
+  border-color: var(--gold2);
 }
-.cp {                              /* copyright line */
-    text-align: center;
-    padding: 24px 0;
-    font-size: .82rem;
+
+.cp {
+  padding: 20px;
+  text-align: center;
 }
+
 .cp p {
-    margin: 0;
+  margin: 0;
+  font-size: .74rem;
 }
 
-
-/* =====================================================
-   14. SMALLER SCREENS (tablets and phones)
-   Rules inside @media only apply when the screen is that size.
-   ===================================================== */
-
-/* Tablets and below (980px wide or less) */
-@media (max-width: 980px) {
-
-    /* Two-column layouts become one column */
-    .ag, .rs, .cg {
-        grid-template-columns: 1fr;
-    }
-    .fgd {
-        grid-template-columns: 1fr 1fr;
-    }
-    .gg {
-        grid-template-columns: repeat(3, 1fr);
-    }
-
-    /* Show the three-line menu button */
-    #tog {
-        display: flex;
-    }
-
-    /* The menu becomes a panel that slides in from the right.
-       It starts off-screen (translateX(100%)) and hidden. */
-    #links {
-        position: fixed;
-        top: var(--nav);
-        right: 0;
-        height: calc(100vh - var(--nav));
-        width: min(78vw, 320px);
-        background: rgba(11, 42, 47, .98);
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 36px 30px;
-        gap: 22px;
-        overflow-y: auto;
-        transform: translateX(100%);
-        visibility: hidden;
-        transition: transform .4s var(--e), visibility 0s .4s;
-    }
-    /* When the JavaScript adds the class "open", slide it into view */
-    #links.open {
-        transform: none;
-        visibility: visible;
-        transition: transform .4s var(--e), visibility 0s;
-    }
+/* Missing image placeholder */
+.ph {
+  display: flex !important;
+  min-height: 160px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: linear-gradient(135deg, var(--deep2), var(--copper));
+  color: var(--ivory);
+  text-align: center;
 }
 
-/* Phones (640px wide or less) */
+.ph::before {
+  content: attr(data-l);
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+  #tog {
+    display: flex;
+  }
+
+  #links {
+    position: fixed;
+    top: var(--nav);
+    right: 0;
+    width: min(82vw, 340px);
+    height: calc(100vh - var(--nav));
+    height: calc(100dvh - var(--nav));
+    padding: 32px 28px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 17px;
+    overflow-y: auto;
+    background: rgba(16, 45, 43, .98);
+    transform: translateX(105%);
+    visibility: hidden;
+    transition: transform .35s var(--ease), visibility 0s .35s;
+  }
+
+  #links.open {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform .35s var(--ease), visibility 0s;
+  }
+
+  #links a {
+    font-size: .94rem;
+  }
+
+  .ag,
+  .rs,
+  .cg {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+
+  .ag {
+    max-width: 780px;
+  }
+
+  .aimg {
+    max-width: 600px;
+  }
+
+  .rs .rim {
+    max-width: 700px;
+  }
+
+  .gg {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .fgd {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 @media (max-width: 640px) {
-    section {
-        padding: 76px 0;          /* less space between sections */
-    }
-    .fr {
-        grid-template-columns: 1fr;   /* fields stack one under another */
-        gap: 0;
-    }
-    .gg {
-        grid-template-columns: 1fr 1fr;   /* gallery: 2 columns */
-    }
-    .fgd {
-        grid-template-columns: 1fr;       /* footer: 1 column */
-    }
-    .rim .s {
-        display: none;            /* hide the small overlapping photo */
-    }
-    .bk, .cf {
-        padding: 26px 20px;
-    }
+  section {
+    padding: 72px 0;
+  }
+
+  .hero {
+    min-height: 590px;
+  }
+
+  .hero-in {
+    padding-top: 38px;
+  }
+
+  .hero-kicker {
+    font-size: .64rem;
+  }
+
+  .acts {
+    gap: 10px;
+  }
+
+  .acts .btn {
+    width: min(100%, 270px);
+  }
+
+  .scroll-cue {
+    bottom: 16px;
+  }
+
+  .aimg img {
+    min-height: 260px;
+  }
+
+  .stats {
+    gap: 22px;
+  }
+
+  .fr {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .gg {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+
+  .rim .s {
+    display: none;
+  }
+
+  .rim .m {
+    min-height: 270px;
+  }
+
+  .fgd {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .bk,
+  .cf {
+    padding: 24px 18px;
+  }
+
+  #lb {
+    padding: 16px;
+  }
 }
 
-/* If someone has asked their device to reduce motion, turn animations off */
 @media (prefers-reduced-motion: reduce) {
-    * {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-    }
-    html {
-        scroll-behavior: auto;
-    }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
 }
+/* ===== Christmas theme ===== */
+.xm { display: none !important; }
+html.xmas .xm { display: block !important; }
+html.xmas { --deep: #3d0c14; --deep2: #561320; --copper: #9b1c2e; }
+
+.lights {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 18px;
+  pointer-events: none;
+  border-top: 1px solid #1f5c3d;
+  background:
+    radial-gradient(ellipse 5px 7px at 16px 9px, #ff4d4d 98%, transparent),
+    radial-gradient(ellipse 5px 7px at 48px 11px, #ffd36b 98%, transparent),
+    radial-gradient(ellipse 5px 7px at 80px 9px, #4fd18b 98%, transparent),
+    radial-gradient(ellipse 5px 7px at 112px 11px, #6bb8ff 98%, transparent);
+  background-size: 128px 18px;
+  animation: twinkle 1.6s ease-in-out infinite alternate;
+}
+@keyframes twinkle { to { filter: brightness(.55); } }
+
+.hero-xmas {
+  color: var(--gold2);
+  font: 600 clamp(1.15rem, 3vw, 1.7rem)/1.4 var(--fd);
+  margin-bottom: 14px;
+}
+
+#christmas { background: #12402d; color: var(--ivory); }
+.xg { display: grid; grid-template-columns: minmax(0, 360px) 1fr; gap: 48px; align-items: center; }
+.xg img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 25%;
+  border: 6px solid var(--gold);
+  border-radius: 180px 180px 8px 8px;
+}
+.xg p { margin: 16px 0 26px; max-width: 50ch; }
+.xg .btn { margin: 0 10px 10px 0; }
+.xg .btn.line { background: transparent; border-color: var(--gold2); color: var(--gold2); }
+
+@media (max-width: 760px) {
+  .xg { grid-template-columns: 1fr; gap: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lights { animation: none; }
+}
+#total { margin: 0 0 18px; font-weight: 700; font-size: 1.1rem; }
